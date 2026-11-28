@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="500" viewBox="0 0 920 500" style="font-family: Segoe UI, Arial, sans-serif; background: #ffffff;">
+<text x="460.0" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#111827">Courier Planning System — Runtime Scaling by Algorithmic Step</text>
+<line x1="80" y1="415.0" x2="710" y2="415.0" stroke="#e5e7eb" stroke-width="1" />
+<text x="70" y="419.0" text-anchor="end" font-size="11" fill="#4b5563">0.00 ms</text>
+<line x1="80" y1="344.0" x2="710" y2="344.0" stroke="#e5e7eb" stroke-width="1" />
+<text x="70" y="348.0" text-anchor="end" font-size="11" fill="#4b5563">19.65 ms</text>
+<line x1="80" y1="273.0" x2="710" y2="273.0" stroke="#e5e7eb" stroke-width="1" />
+<text x="70" y="277.0" text-anchor="end" font-size="11" fill="#4b5563">39.31 ms</text>
+<line x1="80" y1="202.0" x2="710" y2="202.0" stroke="#e5e7eb" stroke-width="1" />
+<text x="70" y="206.0" text-anchor="end" font-size="11" fill="#4b5563">58.96 ms</text>
+<line x1="80" y1="131.0" x2="710" y2="131.0" stroke="#e5e7eb" stroke-width="1" />
+<text x="70" y="135.0" text-anchor="end" font-size="11" fill="#4b5563">78.61 ms</text>
+<line x1="80" y1="60.0" x2="710" y2="60.0" stroke="#e5e7eb" stroke-width="1" />
+<text x="70" y="64.0" text-anchor="end" font-size="11" fill="#4b5563">98.27 ms</text>
+<line x1="80" y1="60" x2="80" y2="415" stroke="#374151" stroke-width="1.5" />
+<line x1="80" y1="415" x2="710" y2="415" stroke="#374151" stroke-width="1.5" />
+<line x1="80.0" y1="415" x2="80.0" y2="420" stroke="#374151" stroke-width="1" />
+<text x="80.0" y="437" text-anchor="middle" font-size="11" fill="#374151">Tiny</text>
+<text x="80.0" y="452" text-anchor="middle" font-size="10" fill="#6b7280">n=10, V=8, W=20</text>
+<line x1="206.0" y1="415" x2="206.0" y2="420" stroke="#374151" stroke-width="1" />
+<text x="206.0" y="437" text-anchor="middle" font-size="11" fill="#374151">Small</text>
+<text x="206.0" y="452" text-anchor="middle" font-size="10" fill="#6b7280">n=25, V=14, W=40</text>
+<line x1="332.0" y1="415" x2="332.0" y2="420" stroke="#374151" stroke-width="1" />
+<text x="332.0" y="437" text-anchor="middle" font-size="11" fill="#374151">Medium</text>
+<text x="332.0" y="452" text-anchor="middle" font-size="10" fill="#6b7280">n=50, V=22, W=75</text>
+<line x1="458.0" y1="415" x2="458.0" y2="420" stroke="#374151" stroke-width="1" />
+<text x="458.0" y="437" text-anchor="middle" font-size="11" fill="#374151">Medium+</text>
+<text x="458.0" y="452" text-anchor="middle" font-size="10" fill="#6b7280">n=100, V=35, W=120</text>
+<line x1="584.0" y1="415" x2="584.0" y2="420" stroke="#374151" stroke-width="1" />
+<text x="584.0" y="437" text-anchor="middle" font-size="11" fill="#374151">Large</text>
+<text x="584.0" y="452" text-anchor="middle" font-size="10" fill="#6b7280">n=250, V=60, W=200</text>
+<line x1="710.0" y1="415" x2="710.0" y2="420" stroke="#374151" stroke-width="1" />
+<text x="710.0" y="437" text-anchor="middle" font-size="11" fill="#374151">XLarge</text>
+<text x="710.0" y="452" text-anchor="middle" font-size="10" fill="#6b7280">n=500, V=90, W=320</text>
+<text x="395.0" y="484" text-anchor="middle" font-size="12" font-weight="bold" fill="#111827">Dataset Scale (Parcels n, Graph Vertices V, Capacity W)</text>
+<polyline fill="none" stroke="#1f2937" stroke-width="3.0" points="80.0,413.3 206.0,409.8 332.0,405.3 458.0,384.2 584.0,322.5 710.0,106.3" />
+<circle cx="80.0" cy="413.3" r="4" fill="#1f2937" />
+<circle cx="206.0" cy="409.8" r="4" fill="#1f2937" />
+<circle cx="332.0" cy="405.3" r="4" fill="#1f2937" />
+<circle cx="458.0" cy="384.2" r="4" fill="#1f2937" />
+<circle cx="584.0" cy="322.5" r="4" fill="#1f2937" />
+<circle cx="710.0" cy="106.3" r="4" fill="#1f2937" />
+<polyline fill="none" stroke="#dc2626" stroke-width="2.2" points="80.0,414.7 206.0,413.9 332.0,411.8 458.0,405.0 584.0,375.8 710.0,274.5" />
+<circle cx="80.0" cy="414.7" r="4" fill="#dc2626" />
+<circle cx="206.0" cy="413.9" r="4" fill="#dc2626" />
+<circle cx="332.0" cy="411.8" r="4" fill="#dc2626" />
+<circle cx="458.0" cy="405.0" r="4" fill="#dc2626" />
+<circle cx="584.0" cy="375.8" r="4" fill="#dc2626" />
+<circle cx="710.0" cy="274.5" r="4" fill="#dc2626" />
+<polyline fill="none" stroke="#2563eb" stroke-width="2.2" points="80.0,414.0 206.0,411.7 332.0,409.6 458.0,397.6 584.0,367.5 710.0,262.8" />
+<circle cx="80.0" cy="414.0" r="4" fill="#2563eb" />
+<circle cx="206.0" cy="411.7" r="4" fill="#2563eb" />
+<circle cx="332.0" cy="409.6" r="4" fill="#2563eb" />
+<circle cx="458.0" cy="397.6" r="4" fill="#2563eb" />
+<circle cx="584.0" cy="367.5" r="4" fill="#2563eb" />
+<circle cx="710.0" cy="262.8" r="4" fill="#2563eb" />
+<polyline fill="none" stroke="#16a34a" stroke-width="2.2" points="80.0,414.9 206.0,414.6 332.0,414.3 458.0,413.4 584.0,411.0 710.0,405.6" />
+<circle cx="80.0" cy="414.9" r="4" fill="#16a34a" />
+<circle cx="206.0" cy="414.6" r="4" fill="#16a34a" />
+<circle cx="332.0" cy="414.3" r="4" fill="#16a34a" />
+<circle cx="458.0" cy="413.4" r="4" fill="#16a34a" />
+<circle cx="584.0" cy="411.0" r="4" fill="#16a34a" />
+<circle cx="710.0" cy="405.6" r="4" fill="#16a34a" />
+<polyline fill="none" stroke="#d97706" stroke-width="2.2" points="80.0,414.8 206.0,414.6 332.0,414.6 458.0,414.0 584.0,413.1 710.0,410.0" />
+<circle cx="80.0" cy="414.8" r="4" fill="#d97706" />
+<circle cx="206.0" cy="414.6" r="4" fill="#d97706" />
+<circle cx="332.0" cy="414.6" r="4" fill="#d97706" />
+<circle cx="458.0" cy="414.0" r="4" fill="#d97706" />
+<circle cx="584.0" cy="413.1" r="4" fill="#d97706" />
+<circle cx="710.0" cy="410.0" r="4" fill="#d97706" />
+<rect x="720" y="57" width="185" height="160" rx="6" fill="#f9fafb" stroke="#d1d5db" />
+<line x1="730" y1="75" x2="752" y2="75" stroke="#1f2937" stroke-width="3.0" />
+<circle cx="741" cy="75" r="3.5" fill="#1f2937" />
+<text x="760" y="79" font-size="11.5" fill="#111827">Total Pipeline</text>
+<line x1="730" y1="103" x2="752" y2="103" stroke="#dc2626" stroke-width="2.2" />
+<circle cx="741" cy="103" r="3.5" fill="#dc2626" />
+<text x="760" y="107" font-size="11.5" fill="#111827">0/1 Knapsack DP</text>
+<line x1="730" y1="131" x2="752" y2="131" stroke="#2563eb" stroke-width="2.2" />
+<circle cx="741" cy="131" r="3.5" fill="#2563eb" />
+<text x="760" y="135" font-size="11.5" fill="#111827">Dijkstra Shortest Paths</text>
+<line x1="730" y1="159" x2="752" y2="159" stroke="#16a34a" stroke-width="2.2" />
+<circle cx="741" cy="159" r="3.5" fill="#16a34a" />
+<text x="760" y="163" font-size="11.5" fill="#111827">Merge Sort</text>
+<line x1="730" y1="187" x2="752" y2="187" stroke="#d97706" stroke-width="2.2" />
+<circle cx="741" cy="187" r="3.5" fill="#d97706" />
+<text x="760" y="191" font-size="11.5" fill="#111827">Nearest-Neighbor TSP</text>
+</svg>

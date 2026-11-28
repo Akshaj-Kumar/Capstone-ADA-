@@ -1,0 +1,139 @@
+==============================================================================
+INTELLIGENT COURIER PLANNING SYSTEM — Large Regional Hub (200 parcels, 60 nodes)
+==============================================================================
+
+[PHASE 1] Problem & Road Graph Summary
+  Depot Node       : DEPOT
+  Graph Scale      : 60 vertices, 133 edges (Adjacency List)
+  Pending Parcels  : 200
+  Vehicle Capacity : 150 kg
+
+Road Network Adjacency List:
+  D1         -> D2 (58.56 km), D26 (66.11 km), D3 (37.36 km), D43 (66.51 km), D49 (17.78 km), D5 (68.00 km), D52 (16.13 km), D59 (16.50 km), DEPOT (33.17 km)
+  D10         -> D18 (72.52 km), D28 (53.80 km), D3 (34.49 km), D4 (12.73 km), D56 (9.19 km)
+  D11         -> D16 (6.17 km), D4 (90.30 km), D43 (11.50 km)
+  D12         -> D17 (7.09 km), D19 (11.49 km), D38 (67.42 km), D8 (73.31 km)
+  D13         -> D39 (41.51 km), D4 (4.41 km), D45 (92.56 km), D47 (67.60 km), D8 (5.19 km), D9 (79.03 km)
+  D14         -> D16 (46.65 km), D25 (7.18 km), D4 (88.70 km), D40 (12.60 km), D45 (10.71 km), D9 (10.12 km)
+  D15         -> D32 (12.69 km), D5 (96.06 km), D59 (21.37 km)
+  D16         -> D11 (6.17 km), D14 (46.65 km), D20 (16.80 km), D36 (94.71 km)
+  D17         -> D12 (7.09 km), D6 (34.78 km), D9 (7.65 km)
+  D18         -> D10 (72.52 km), D20 (13.66 km), D24 (14.92 km), D38 (2.39 km), D42 (40.83 km)
+  D19         -> D12 (11.49 km), D48 (13.30 km), D50 (24.48 km), D7 (85.13 km)
+  D2         -> D1 (58.56 km), D21 (64.87 km), D28 (6.78 km), D4 (61.02 km), D9 (9.84 km)
+  ... (48 more nodes omitted)
+
+[PHASE 2] Package Prioritization (Merge Sort) & Box Filling (0/1 Knapsack DP)
+Sorted Parcels (Order: earliest deadline -> highest priority -> ID):
+ID     | Dest   | Wt(kg) | Prio | Deadln(h) | Value
+---------------------------------------------------
+P069   | D32    |     15 |    5 |         1 |   258
+P180   | D26    |      5 |    5 |         1 |   113
+P012   | D45    |     12 |    4 |         1 |   185
+P031   | D56    |     15 |    4 |         1 |   219
+P140   | D51    |      5 |    4 |         1 |    98
+P165   | D7     |      2 |    4 |         1 |    69
+P042   | D33    |     10 |    3 |         1 |   141
+P121   | D57    |      6 |    3 |         1 |    99
+P015   | D50    |      8 |    2 |         1 |   100
+P170   | D51    |      9 |    2 |         1 |   108
+P004   | D39    |     11 |    1 |         1 |   102
+P046   | D25    |      9 |    1 |         1 |   102
+P014   | D38    |      2 |    5 |         2 |    65
+P100   | D20    |      4 |    5 |         2 |   101
+P101   | D3     |      8 |    5 |         2 |   148
+P132   | D1     |      2 |    5 |         2 |    68
+P185   | D58    |     15 |    5 |         2 |   243
+P038   | D23    |      4 |    4 |         2 |    82
+P119   | D15    |      7 |    4 |         2 |   125
+P120   | D12    |     14 |    4 |         2 |   210
+... (180 additional parcels omitted)
+
+Optimal Single-Trip Packing Plan (42 selected / 158 deferred):
+ID     | Dest   | Wt(kg) | Prio | Deadln(h) | Value
+---------------------------------------------------
+P069   | D32    |     15 |    5 |         1 |   258
+P180   | D26    |      5 |    5 |         1 |   113
+P140   | D51    |      5 |    4 |         1 |    98
+P165   | D7     |      2 |    4 |         1 |    69
+P014   | D38    |      2 |    5 |         2 |    65
+P100   | D20    |      4 |    5 |         2 |   101
+P101   | D3     |      8 |    5 |         2 |   148
+P132   | D1     |      2 |    5 |         2 |    68
+P038   | D23    |      4 |    4 |         2 |    82
+P119   | D15    |      7 |    4 |         2 |   125
+P129   | D23    |      3 |    4 |         2 |    75
+P133   | D11    |      4 |    4 |         2 |    86
+P177   | D14    |      1 |    4 |         2 |    53
+P062   | D4     |      4 |    3 |         2 |    84
+P053   | D41    |      1 |    1 |         2 |    40
+P019   | D40    |      9 |    5 |         3 |   167
+P009   | D25    |      3 |    3 |         3 |    65
+P098   | D21    |      5 |    3 |         3 |    91
+P169   | D1     |      4 |    3 |         3 |    81
+P158   | D35    |      1 |    2 |         3 |    45
+P067   | D33    |      2 |    1 |         3 |    42
+P178   | D21    |      9 |    5 |         4 |   162
+P126   | D46    |      4 |    4 |         4 |    87
+P043   | D52    |      3 |    1 |         4 |    53
+P082   | D20    |      2 |    4 |         5 |    48
+... (17 additional parcels omitted)
+  Total Weight     : 150 / 150 kg (100.0% utilized)
+  Total Utility    : 3176
+  Required Stops   : D32, D26, D51, D7, D38, D20, D3, D1, D23, D15, D11, D14, D4, D41, D40, D25, D21, D35, D33, D46, D52, D29, D59, D58, D53, D27, D22, D39, D37, D34, D18, D47, D36, D49, D42
+
+[PHASE 3] Route Maker (Dijkstra Shortest Paths + Nearest-Neighbor TSP)
+Dijkstra Shortest-Path Distance Matrix (km):
+(Shortest-path matrix is 36x36; showing summary only — 36 stops processed)
+
+Final Ordered Delivery Route (Nearest-Neighbor TSP):
+  Stop Sequence    : DEPOT -> D27 -> D29 -> D42 -> D52 -> D1 -> D59 -> D47 -> D21 -> D38 -> D18 -> D20 -> D53 -> D22 -> D11 -> D14 -> D25 -> D40 -> D41 -> D58 -> D51 -> D46 -> D39 -> D37 -> D26 -> D23 -> D35 -> D34 -> D33 -> D4 -> D7 -> D49 -> D36 -> D3 -> D32 -> D15 -> DEPOT
+  Full Road Path   : DEPOT -> D27 -> DEPOT -> D29 -> D42 -> D54 -> D52 -> D1 -> D59 -> D47 -> D21 -> D38 -> D18 -> D20 -> D53 -> D22 -> D55 -> D43 -> D11 -> D16 -> D14 -> D25 -> D14 -> D40 -> D41 -> D58 -> D5 -> D51 -> D46 -> D51 -> D39 -> D37 -> D57 -> D6 -> D26 -> D6 -> D23 -> D35 -> D34 -> D23 -> D30 -> D33 -> D4 -> D8 -> D7 -> D49 -> D36 -> D3 -> D36 -> D32 -> D15 -> D59 -> D1 -> DEPOT
+  Total Route Dist : 697.61 km
+
+Leg-by-Leg Shortest-Path Breakdown:
+  Leg  1: DEPOT  -> D27    |   7.70 km | road: DEPOT -> D27
+  Leg  2: D27    -> D29    |  24.46 km | road: D27 -> DEPOT -> D29
+  Leg  3: D29    -> D42    |  15.14 km | road: D29 -> D42
+  Leg  4: D42    -> D52    |  10.57 km | road: D42 -> D54 -> D52
+  Leg  5: D52    -> D1     |  16.13 km | road: D52 -> D1
+  Leg  6: D1     -> D59    |  16.50 km | road: D1 -> D59
+  Leg  7: D59    -> D47    |  14.48 km | road: D59 -> D47
+  Leg  8: D47    -> D21    |  18.08 km | road: D47 -> D21
+  Leg  9: D21    -> D38    |  19.33 km | road: D21 -> D38
+  Leg 10: D38    -> D18    |   2.39 km | road: D38 -> D18
+  Leg 11: D18    -> D20    |  13.66 km | road: D18 -> D20
+  Leg 12: D20    -> D53    |   3.99 km | road: D20 -> D53
+  Leg 13: D53    -> D22    |  13.24 km | road: D53 -> D22
+  Leg 14: D22    -> D11    |  28.27 km | road: D22 -> D55 -> D43 -> D11
+  Leg 15: D11    -> D14    |  52.82 km | road: D11 -> D16 -> D14
+  Leg 16: D14    -> D25    |   7.18 km | road: D14 -> D25
+  Leg 17: D25    -> D40    |  19.78 km | road: D25 -> D14 -> D40
+  Leg 18: D40    -> D41    |  33.65 km | road: D40 -> D41
+  Leg 19: D41    -> D58    |   6.81 km | road: D41 -> D58
+  Leg 20: D58    -> D51    |  11.81 km | road: D58 -> D5 -> D51
+  Leg 21: D51    -> D46    |  12.74 km | road: D51 -> D46
+  Leg 22: D46    -> D39    |  27.19 km | road: D46 -> D51 -> D39
+  Leg 23: D39    -> D37    |  16.16 km | road: D39 -> D37
+  Leg 24: D37    -> D26    |  28.64 km | road: D37 -> D57 -> D6 -> D26
+  Leg 25: D26    -> D23    |  51.47 km | road: D26 -> D6 -> D23
+  Leg 26: D23    -> D35    |  11.27 km | road: D23 -> D35
+  Leg 27: D35    -> D34    |   7.65 km | road: D35 -> D34
+  Leg 28: D34    -> D33    |  33.91 km | road: D34 -> D23 -> D30 -> D33
+  Leg 29: D33    -> D4     |  13.25 km | road: D33 -> D4
+  Leg 30: D4     -> D7     |  17.51 km | road: D4 -> D8 -> D7
+  Leg 31: D7     -> D49    |   9.58 km | road: D7 -> D49
+  Leg 32: D49    -> D36    |  16.44 km | road: D49 -> D36
+  Leg 33: D36    -> D3     |   1.05 km | road: D36 -> D3
+  Leg 34: D3     -> D32    |  31.03 km | road: D3 -> D36 -> D32
+  Leg 35: D32    -> D15    |  12.69 km | road: D32 -> D15
+  Leg 36: D15    -> DEPOT  |  71.04 km | road: D15 -> D59 -> D1 -> DEPOT
+
+[PHASE 4] Step Runtime Breakdown
+  1. Merge Sort (Prioritization) :   0.9735 ms
+  2. 0/1 Knapsack DP (Packing)   :   6.7417 ms
+  3. Dijkstra (Shortest Paths)   :  17.7121 ms
+  4. Nearest-Neighbor TSP        :   0.5074 ms
+  ----------------------------------------------
+  Total Pipeline Runtime         :  25.9384 ms
+==============================================================================

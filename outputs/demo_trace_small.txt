@@ -1,0 +1,84 @@
+==============================================================================
+INTELLIGENT COURIER PLANNING SYSTEM — Small Curated City (8 parcels, 7 nodes)
+==============================================================================
+
+[PHASE 1] Problem & Road Graph Summary
+  Depot Node       : DEPOT
+  Graph Scale      : 7 vertices, 14 edges (Adjacency List)
+  Pending Parcels  : 8
+  Vehicle Capacity : 15 kg
+
+Road Network Adjacency List:
+  D1         -> D2 (3.80 km), DEPOT (4.20 km), J1 (3.10 km)
+  D2         -> D1 (3.80 km), D3 (2.70 km), D5 (5.60 km), J1 (4.40 km)
+  D3         -> D2 (2.70 km), D4 (3.90 km), D5 (3.40 km), DEPOT (9.00 km), J1 (3.00 km)
+  D4         -> D3 (3.90 km), D5 (4.70 km), DEPOT (5.80 km), J1 (4.00 km)
+  D5         -> D2 (5.60 km), D3 (3.40 km), D4 (4.70 km)
+  DEPOT [DEPOT] -> D1 (4.20 km), D3 (9.00 km), D4 (5.80 km), J1 (2.50 km)
+  J1         -> D1 (3.10 km), D2 (4.40 km), D3 (3.00 km), D4 (4.00 km), DEPOT (2.50 km)
+
+[PHASE 2] Package Prioritization (Merge Sort) & Box Filling (0/1 Knapsack DP)
+Sorted Parcels (Order: earliest deadline -> highest priority -> ID):
+ID     | Dest   | Wt(kg) | Prio | Deadln(h) | Value
+---------------------------------------------------
+P003   | D3     |      5 |    5 |         1 |    60
+P008   | D5     |      8 |    5 |         1 |    70
+P002   | D1     |      4 |    4 |         2 |    42
+P006   | D2     |      4 |    4 |         2 |    39
+P005   | D5     |      3 |    4 |         3 |    34
+P007   | D3     |      2 |    3 |         3 |    22
+P001   | D2     |      6 |    3 |         4 |    54
+P004   | D4     |      7 |    2 |         5 |    48
+
+0/1 Knapsack DP Table Evidence:
+Item \ Cap   |   0   1   2   3   4   5   6   7   8   9  10  11  12  13  14  15
+------------------------------------------------------------------------------
+0 (empty)    |   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+P003(5k)     |   0   0   0   0   0  60  60  60  60  60  60  60  60  60  60  60
+P008(8k)     |   0   0   0   0   0  60  60  60  70  70  70  70  70 130 130 130
+P002(4k)     |   0   0   0   0  42  60  60  60  70 102 102 102 112 130 130 130
+P006(4k)     |   0   0   0   0  42  60  60  60  81 102 102 102 112 141 141 141
+P005(3k)     |   0   0   0  34  42  60  60  76  94 102 102 115 136 141 141 146
+P007(2k)     |   0   0  22  34  42  60  64  82  94 102 116 124 136 141 158 163
+P001(6k)     |   0   0  22  34  42  60  64  82  94 102 116 124 136 141 158 163
+P004(7k)     |   0   0  22  34  42  60  64  82  94 102 116 124 136 141 158 163
+
+Optimal Single-Trip Packing Plan (4 selected / 4 deferred):
+ID     | Dest   | Wt(kg) | Prio | Deadln(h) | Value
+---------------------------------------------------
+P003   | D3     |      5 |    5 |         1 |    60
+P002   | D1     |      4 |    4 |         2 |    42
+P006   | D2     |      4 |    4 |         2 |    39
+P007   | D3     |      2 |    3 |         3 |    22
+  Total Weight     : 15 / 15 kg (100.0% utilized)
+  Total Utility    : 163
+  Required Stops   : D3, D1, D2
+
+[PHASE 3] Route Maker (Dijkstra Shortest Paths + Nearest-Neighbor TSP)
+Dijkstra Shortest-Path Distance Matrix (km):
+From\To |   DEPOT      D3      D1      D2
+-----------------------------------------
+DEPOT   |    0.00    5.50    4.20    6.90
+D3      |    5.50    0.00    6.10    2.70
+D1      |    4.20    6.10    0.00    3.80
+D2      |    6.90    2.70    3.80    0.00
+
+Final Ordered Delivery Route (Nearest-Neighbor TSP):
+  Stop Sequence    : DEPOT -> D1 -> D2 -> D3 -> DEPOT
+  Full Road Path   : DEPOT -> D1 -> D2 -> D3 -> J1 -> DEPOT
+  Total Route Dist : 16.20 km
+
+Leg-by-Leg Shortest-Path Breakdown:
+  Leg  1: DEPOT  -> D1     |   4.20 km | road: DEPOT -> D1
+  Leg  2: D1     -> D2     |   3.80 km | road: D1 -> D2
+  Leg  3: D2     -> D3     |   2.70 km | road: D2 -> D3
+  Leg  4: D3     -> DEPOT  |   5.50 km | road: D3 -> J1 -> DEPOT
+
+[PHASE 4] Step Runtime Breakdown
+  1. Merge Sort (Prioritization) :   0.0703 ms
+  2. 0/1 Knapsack DP (Packing)   :   0.1193 ms
+  3. Dijkstra (Shortest Paths)   :   0.2501 ms
+  4. Nearest-Neighbor TSP        :   0.1205 ms
+  ----------------------------------------------
+  Total Pipeline Runtime         :   0.5666 ms
+==============================================================================
