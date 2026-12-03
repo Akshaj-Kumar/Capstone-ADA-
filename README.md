@@ -1,79 +1,142 @@
-# Intelligent Courier Planning System (AAD Capstone)
+# CourierIQ — Intelligent Courier Planning & Optimization System
 
-A modular, pure-Python prototype that generates an **optimized single-trip parcel packing plan** and an **ordered road-level delivery route** by integrating:
-- **Merge Sort** (stable $O(n \log n)$ parcel prioritization)
-- **0/1 Knapsack Dynamic Programming** ($O(nW)$ optimal packing + DP table backtracking)
-- **Dijkstra's Algorithm** ($O((V + E)\log V)$ shortest paths on an adjacency-list road graph)
-- **Nearest-Neighbor TSP Approximation** ($O(k^2)$ closed delivery tour construction)
+**BCA Capstone Project | Design and Analysis of Algorithms (DAA) | Full-Stack Python Website**
+
+CourierIQ is a full-stack intelligent courier planning and route optimization **website** built with a **FastAPI** backend and a modern dark-themed **HTML5 / CSS3 / JavaScript + Plotly.js** frontend. It demonstrates real, from-scratch implementations of classical DAA algorithms across all five project phases: problem design, sorting, 0/1 Knapsack Dynamic Programming, weighted graph construction, Dijkstra's shortest-path algorithm, Nearest Neighbor TSP approximation, empirical performance benchmarking, and automated PDF reporting.
 
 ---
 
-## Rubric Mapping (All 5 Phases — 100 Marks)
+## Features & Rubric Coverage
 
-| Phase | Title | Implementation & Documentation |
-| :--- | :--- | :--- |
-| **Phase 1** | Courier Problem Design and Planning | [`docs/PHASE1_DESIGN.md`](docs/PHASE1_DESIGN.md), [`src/models.py`](src/models.py), [`src/graph.py`](src/graph.py) |
-| **Phase 2** | Package Prioritization and Box Filling | [`src/sorting.py`](src/sorting.py), [`src/knapsack.py`](src/knapsack.py) |
-| **Phase 3** | Route Maker and Graph Processing | [`src/routing.py`](src/routing.py), [`src/planner.py`](src/planner.py) |
-| **Phase 4** | Performance Testing and Optimization | [`src/datasets.py`](src/datasets.py), [`src/benchmark.py`](src/benchmark.py), [`src/charts.py`](src/charts.py), [`tests/test_courier_system.py`](tests/test_courier_system.py), [`docs/PHASE4_PERFORMANCE_AND_OPTIMIZATION.md`](docs/PHASE4_PERFORMANCE_AND_OPTIMIZATION.md) |
-| **Phase 5** | Final Report and Demonstration | [`main.py`](main.py), [`docs/FINAL_REPORT.md`](docs/FINAL_REPORT.md), [`outputs/`](outputs/) |
-
----
-
-## Quick Start
-
-Requires **Python 3.10+** (zero third-party dependencies).
-
-```bash
-# 1. Run all unit & integration tests
-python -m unittest discover -s tests -v
-
-# 2. Run the curated small dataset with full DP table & shortest-path matrix
-python main.py --dataset small
-
-# 3. Run medium or large datasets (or custom JSON input)
-python main.py --dataset medium
-python main.py --dataset large
-python main.py --input data/small_dataset.json
-
-# 4. Run Phase 4 multi-size benchmarks & regenerate SVG charts
-python main.py --benchmark
-
-# 5. Generate all datasets, output traces, SVG route map, and scaling chart
-python main.py --all
-```
+- **Phase 1 — Problem Design & Planning**: Complete entity modeling (`Parcel`, `DeliveryLocation`, `Vehicle`), system architecture, workflow flowchart, data structure analysis, and algorithm justifications.
+- **Phase 2 — Package Prioritization & Box Filling**:
+  - **Merge Sort** (from scratch) prioritizing parcels by earliest deadline, higher priority, and lighter weight.
+  - **0/1 Knapsack Dynamic Programming** (from scratch) maximizing priority/value without ever exceeding vehicle weight capacity, complete with 2D DP heatmap, numeric DP matrix, and backtracking trace.
+- **Phase 3 — Route Maker & Graph Processing**:
+  - **Weighted Euclidean Graph** (`k-NN` connected graph or `Complete` graph) built from 2D sample coordinates.
+  - **Dijkstra's Shortest-Path Algorithm** (from scratch using `heapq` binary min-heap) with step-by-step vertex settlement log and interactive shortest-path highlighter.
+  - **Nearest Neighbor TSP Approximation** computing an ordered delivery tour starting and ending at the depot, with explicit explanation of heuristic approximation limits.
+- **Phase 4 — Performance Testing & Optimization**: Automated multi-trial benchmarking using `time.perf_counter()` across **10, 50, 100, 250, and 500 parcels** (and **5 to 50 locations**), exported to CSV with Matplotlib and Plotly charts.
+- **Phase 5 — Final Report & Demonstration**: Built-in 19-section documentation portal and one-click downloadable PDF report (`reports/CourierIQ_Project_Report.pdf`).
+- **Full-Stack Web UI**: Responsive dark navy/cyan SaaS interface with modal CRUD forms, live search & multi-filter, CSV import/export, JSON plan export, and toast feedback.
 
 ---
 
 ## Project Structure
 
 ```text
-cap aad/
-├── data/                         # Generated JSON scenarios (small, medium, large)
-├── docs/
-│   ├── PHASE1_DESIGN.md          # Problem design, data models, architecture diagram
-│   ├── PHASE4_PERFORMANCE_AND_OPTIMIZATION.md
-│   └── FINAL_REPORT.md           # Complete Phase 5 report & result explanation
-├── outputs/
-│   ├── demo_trace_small.txt      # Full step-by-step output trace + DP table
-│   ├── demo_trace_medium.txt     # Medium scenario output trace
-│   ├── demo_trace_large.txt      # Large scenario output trace
-│   ├── benchmark_metrics.csv     # Multi-size timing metrics (CSV & JSON)
-│   ├── benchmark_metrics.json
-│   ├── runtime_chart.svg         # Pure-Python SVG scaling chart
-│   └── route_map_small.svg       # Pure-Python SVG road graph + TSP route visual
-├── src/
+CourierIQ/
+├── app.py                        # Website launcher (runs Uvicorn on port 8000)
+├── server.py                     # FastAPI REST API & static website server
+├── run_pipeline.py               # CLI pipeline runner, benchmarks & PDF generator
+├── config.py                     # Central configuration constants & paths
+├── requirements.txt              # Python package dependencies
+├── README.md                     # Project documentation
+│
+├── static/
+│   ├── index.html                # 10-section responsive web portal
+│   ├── css/styles.css            # Dark navy/cyan theme styling
+│   └── js/app.js                 # Frontend state, REST calls, Plotly.js charts
+│
+├── algorithms/
 │   ├── __init__.py
-│   ├── models.py                 # Parcel, DeliveryPoint, PackingPlan, RoutePlan
-│   ├── graph.py                  # Weighted Adjacency-List RoadGraph + JSON I/O
-│   ├── sorting.py                # Merge Sort parcel prioritization
-│   ├── knapsack.py               # 0/1 Knapsack DP + table formatting
-│   ├── routing.py                # Dijkstra's Algorithm + Nearest-Neighbor TSP
-│   ├── planner.py                # End-to-end orchestrator + perf_counter timings
-│   ├── datasets.py               # Small curated & synthetic scenario generators
-│   ├── charts.py                 # Pure-Python SVG chart & route visualizer
-│   └── benchmark.py              # Scaling benchmark runner
+│   ├── sorting.py                # Merge Sort from scratch (O(n log n))
+│   ├── knapsack.py               # 0/1 Knapsack Dynamic Programming (O(nW))
+│   ├── graph.py                  # Weighted Euclidean graph builder (k-NN / Complete)
+│   ├── dijkstra.py               # Custom min-heap Dijkstra's algorithm
+│   └── tsp.py                    # Nearest Neighbor TSP approximation
+│
+├── modules/
+│   ├── __init__.py
+│   ├── models.py                 # Dataclasses for Parcel, Location, Vehicle, Results
+│   ├── parcel_manager.py         # Validation, CRUD, search/filter, CSV & JSON I/O
+│   ├── route_planner.py          # 5-stage pipeline orchestrator
+│   ├── performance.py            # Multi-trial benchmarking & Matplotlib diagrams
+│   ├── documentation.py          # Phase 1 & 5 pseudocode, complexity & notes
+│   └── report_generator.py       # ReportLab 19-section PDF compiler
+│
+├── data/
+│   ├── parcels.csv               # 22 realistic sample parcels
+│   ├── locations.csv             # 1 depot + 10 delivery locations (sample X/Y coords)
+│   └── config_default.json       # Default vehicle & algorithm configuration
+│
 ├── tests/
-│   └── test_courier_system.py    # Automated unit & integration tests
-└── main.py                       # CLI entry point
+│   ├── test_sorting.py
+│   ├── test_knapsack.py
+│   ├── test_dijkstra.py
+│   ├── test_tsp.py
+│   └── test_integration.py
+│
+└── reports/
+    ├── performance_results.csv
+    ├── location_performance_results.csv
+    ├── CourierIQ_Project_Report.pdf
+    └── charts/
 ```
+
+---
+
+## Installation Instructions
+
+1. Navigate to the `CourierIQ` directory:
+   ```bash
+   cd CourierIQ
+   ```
+2. Create and activate a virtual environment (or use the included `.venv`):
+   ```bash
+   python -m venv .venv
+   # Windows PowerShell:
+   .\.venv\Scripts\Activate.ps1
+   # Linux/macOS:
+   source .venv/bin/activate
+   ```
+3. Install dependencies:
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+---
+
+## How to Run the Website
+
+### 1. Launch the CourierIQ Website
+```bash
+python app.py
+```
+Then open **http://127.0.0.1:8000** in any browser (or pass `--port 8080` to customize the port).
+
+### 2. Run CLI Pipeline, Benchmarks & PDF Report Generation
+```bash
+python run_pipeline.py
+```
+Optional flags:
+```bash
+python run_pipeline.py --capacity 25 --depot "Central Depot" --trials 5
+python run_pipeline.py --skip-benchmarks
+```
+
+---
+
+## Testing Instructions
+
+Run the complete automated test suite (algorithms, CSV I/O, PDF report, and FastAPI website API) using `pytest`:
+```bash
+pytest -v
+```
+
+---
+
+## Algorithm Complexity Summary
+
+| Stage | Algorithm | Time Complexity | Space Complexity | Notes |
+|---|---|---|---|---|
+| Parcel Sorting | Merge Sort | `O(n log n)` | `O(n)` | Stable, deterministic multi-key sort |
+| Parcel Selection | 0/1 Knapsack DP | `O(n * W)` | `O(n * W)` | `W = floor(capacity * 10)` |
+| Graph Construction | k-NN / Complete | `O(V^2)` | `O(V + E)` | Euclidean X/Y sample coordinates |
+| Shortest Path | Dijkstra (Min-Heap) | `O((V + E) log V)` | `O(V)` | Implemented from scratch via `heapq` |
+| Delivery Tour | Nearest Neighbor TSP | `O(S * (V + E) log V)` | `O(V)` | Greedy heuristic; not guaranteed optimal |
+
+---
+
+## Note on Coordinates
+Delivery location coordinates (`x`, `y`) are synthetic 2D map units used solely for Euclidean distance computation and visual route plotting. They do not represent real-world GPS coordinates or road-network travel distances.
